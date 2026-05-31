@@ -1,0 +1,33 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+
+.chat-layout {
+  display: grid;
+  grid-template-rows: minmax(340px, 48vh) minmax(360px, 52vh);
+  height: 100vh;
+  width: 100vw;
+}
+
+.chat-layout__scene {
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-layout__panel {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .chat-layout {
+    grid-template-rows: minmax(320px, 46vh) minmax(360px, 54vh);
+  }
+}

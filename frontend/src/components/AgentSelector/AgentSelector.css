@@ -1,0 +1,184 @@
+.selector-screen {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0d0d1a 0%, #1a1a2e 40%, #16213e 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 24px 40px;
+  gap: 32px;
+}
+
+.selector-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.selector-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 22px;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.8), 3px 3px 0 #1a1a2e;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.selector-subtitle {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  margin: 0;
+}
+
+.selector-hint {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: rgba(255,255,255,0.4);
+  margin: 0;
+}
+
+/* ── Agent Grid ──────────────────────────────────────────── */
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  max-width: 900px;
+  width: 100%;
+}
+
+@media (max-width: 800px) {
+  .agent-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.agent-card {
+  background: rgba(255,255,255,0.04);
+  border: 2px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 16px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.agent-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--agent-color, #888);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  border-radius: 10px;
+}
+
+.agent-card:hover:not(.agent-card--disabled)::before { opacity: 0.08; }
+
+.agent-card--selected {
+  border-color: var(--agent-color, #888);
+  box-shadow: 0 0 16px -4px var(--agent-color, #888), inset 0 0 0 1px var(--agent-color, #888);
+}
+.agent-card--selected::before { opacity: 0.12 !important; }
+
+.agent-card--disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.agent-card__avatar {
+  position: relative;
+}
+
+.agent-card__check {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--agent-color, #888);
+  color: #fff;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.agent-card__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.agent-card__name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #fff;
+  line-height: 1.4;
+}
+
+.agent-card__title {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.agent-card__style {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 9px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.3;
+}
+
+/* ── Actions ─────────────────────────────────────────────── */
+.selector-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.btn-random {
+  background: rgba(255,255,255,0.08);
+  border: 2px solid rgba(255,255,255,0.2);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-random:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.4);
+}
+
+.btn-start {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  color: #fff;
+  padding: 14px 36px;
+  border-radius: 8px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(102,126,234,0.4);
+  letter-spacing: 1px;
+}
+.btn-start:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(102,126,234,0.6);
+}
+.btn-start:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

@@ -1,0 +1,101 @@
+.speech-bubble {
+  position: absolute;
+  background: var(--bubble-color, #4a90d9);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  width: 300px;
+  max-width: min(300px, calc(100vw - 420px));
+  min-width: 220px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-family: 'Noto Sans SC', sans-serif;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.25);
+  z-index: 20;
+  pointer-events: none;
+  border: 2px solid rgba(0,0,0,0.15);
+  word-break: normal;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  transform-origin: bottom center;
+}
+
+.speech-bubble--in {
+  animation: bubbleIn 0.2s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+.speech-bubble--out {
+  animation: bubbleOut 0.2s ease forwards;
+}
+
+.speech-bubble--top {
+  bottom: calc(100% + 12px);
+  left: 50%;
+  --bubble-transform: translateX(-50%);
+  transform: var(--bubble-transform);
+}
+.speech-bubble--top .speech-bubble__tail {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid var(--bubble-color, #4a90d9);
+}
+
+.speech-bubble--left {
+  right: calc(100% + 12px);
+  top: 50%;
+  --bubble-transform: translateY(-50%);
+  transform: var(--bubble-transform);
+}
+.speech-bubble--left .speech-bubble__tail {
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0; height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 8px solid var(--bubble-color, #4a90d9);
+}
+
+.speech-bubble--right {
+  left: calc(100% + 12px);
+  top: 50%;
+  --bubble-transform: translateY(-50%);
+  transform: var(--bubble-transform);
+}
+.speech-bubble--right .speech-bubble__tail {
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0; height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 8px solid var(--bubble-color, #4a90d9);
+}
+
+@keyframes bubbleIn {
+  from { opacity: 0; transform: var(--bubble-transform) scale(0.85); }
+  to   { opacity: 1; transform: var(--bubble-transform) scale(1); }
+}
+@keyframes bubbleOut {
+  from { opacity: 1; transform: var(--bubble-transform) scale(1); }
+  to   { opacity: 0; transform: var(--bubble-transform) scale(0.85); }
+}
+@keyframes speakBounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-4px); }
+}
+
+@media (max-width: 1100px) {
+  .speech-bubble {
+    width: 240px;
+    min-width: 200px;
+    max-width: 240px;
+    font-size: 12px;
+  }
+}
